@@ -4,11 +4,11 @@
 
 ### Read and edit the **song information hidden inside an MP3**, in pure C, **without touching the audio**.
 
-![language](https://img.shields.io/badge/language-C-22d3ee?style=for-the-badge&logo=c&logoColor=white)
-![format](https://img.shields.io/badge/tags-ID3v2.3-a78bfa?style=for-the-badge)
-![tests](https://img.shields.io/badge/automated%20checks-136%20passed-34d399?style=for-the-badge)
-![audio](https://img.shields.io/badge/audio%20bytes%20changed-0-fbbf24?style=for-the-badge)
-![interface](https://img.shields.io/badge/interface-command%20line-f472b6?style=for-the-badge)
+![language](https://img.shields.io/badge/language-C-19e3ff?style=for-the-badge&logo=c&logoColor=white)
+![format](https://img.shields.io/badge/tags-ID3v2.3-b36bff?style=for-the-badge)
+![tests](https://img.shields.io/badge/automated%20checks-136%20passed-3dffb5?style=for-the-badge)
+![audio](https://img.shields.io/badge/audio%20bytes%20changed-0-ffb21f?style=for-the-badge)
+![interface](https://img.shields.io/badge/interface-command%20line-ff2fa8?style=for-the-badge)
 
 [**Live demo**](#-live-demo) · [**Options**](#-options) · [**Inside an MP3**](#-inside-an-mp3) · [**Tag size**](#-tag-size) · [**Editing**](#-editing) · [**How -v works**](#-how--v-works) · [**Build and run**](#-build-and-run) · [**Next steps**](#-next-steps)
 
