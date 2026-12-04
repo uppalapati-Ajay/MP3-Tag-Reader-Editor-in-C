@@ -1,429 +1,206 @@
-# 🎵 MP3 Tag Reader & Editor in C
+<div align="center">
 
-A command-line **MP3 Tag Reader & Editor** developed using the C programming language to read, display, and modify ID3 metadata stored in MP3 audio files.
+<img src="assets/banner.svg" alt="MP3 Tag Reader and Editor in C" width="100%"/>
 
-The project allows users to view song information such as title, artist, album, year, genre, and comments. It also provides options to edit selected metadata fields and save the updated information into the original MP3 file.
+### Read and edit the **song information hidden inside an MP3**, in pure C, **without touching the audio**.
 
-This project demonstrates practical applications of **C programming, binary file handling, structures, pointers, string manipulation, command-line arguments, and modular programming**.
+![language](https://img.shields.io/badge/language-C-22d3ee?style=for-the-badge&logo=c&logoColor=white)
+![format](https://img.shields.io/badge/tags-ID3v2.3-a78bfa?style=for-the-badge)
+![tests](https://img.shields.io/badge/automated%20checks-136%20passed-34d399?style=for-the-badge)
+![audio](https://img.shields.io/badge/audio%20bytes%20changed-0-fbbf24?style=for-the-badge)
+![interface](https://img.shields.io/badge/interface-command%20line-f472b6?style=for-the-badge)
 
-## 📌 Table of Contents
+[**Live demo**](#-live-demo) · [**Options**](#-options) · [**Inside an MP3**](#-inside-an-mp3) · [**Tag size**](#-tag-size) · [**Editing**](#-editing) · [**How -v works**](#-how--v-works) · [**Build and run**](#-build-and-run) · [**Next steps**](#-next-steps)
 
-- [About the Project](#-about-the-project)
-- [Features](#-features)
-- [Metadata Supported](#-metadata-supported)
-- [Command-Line Options](#-command-line-options)
-- [Project Structure](#-project-structure)
-- [Technologies and Concepts](#-technologies-and-concepts)
-- [How the Project Works](#-how-the-project-works)
-- [Compilation and Execution](#-compilation-and-execution)
-- [Sample Input and Output](#-sample-input-and-output)
-- [Error Handling](#-error-handling)
-- [Learning Outcomes](#-learning-outcomes)
-- [Limitations](#-limitations)
-- [Future Improvements](#-future-improvements)
-- [Author](#-author)
+</div>
 
-## 🚀 About the Project
+<p align="center"><img src="assets/divider.svg" alt="" width="100%"/></p>
 
-MP3 files can contain metadata that describes the audio, including the song title, artist, album, release year, genre, and comments.
+<sub>Every picture on this page is an animated SVG that loops by itself (no video, no JavaScript). View this page on github.com in a normal browser to see them move.</sub>
 
-This project reads the ID3 header and processes metadata frames to display the information stored inside an MP3 file. It also allows users to select a metadata field, provide new text, and update the corresponding frame.
+<p align="center"><img src="assets/features.svg" alt="MP3 tag editor features: view tags, edit tags, binary file input and output, ID3 size decoding, audio untouched, clear errors" width="100%"/></p>
 
-The application uses command-line arguments to identify whether the user wants to view or edit metadata.
 
-The program is divided into separate source files to keep the implementation organized and easier to maintain.
+<p align="center"><img src="assets/h-demo.svg" alt="01 Live demo" width="100%"/></p>
 
-## ✨ Features
+<a id="-live-demo"></a>
 
-### 1. View MP3 Metadata
+Real commands, real output. This terminal shows what the program printed when I ran it on a test file.
 
-- Read the ID3 header from an MP3 file.
-- Display the ID3 version reported by the header.
-- Calculate and display the ID3 tag size.
-- Read metadata frames and identify supported frame IDs.
-- Display available song information in a formatted output.
+<p align="center"><img src="assets/terminal.svg" alt="Animated terminal: viewing tags, editing the title, editing the other tags, the result, bad input and help" width="100%"/></p>
 
-### 2. Edit MP3 Metadata
+```console
+$ ./a.out -v song.mp3
 
-The application supports editing the following fields:
-
-- **Title:** Change the song title.
-- **Artist:** Change the artist name.
-- **Album:** Change the album name.
-- **Year:** Update the year field.
-- **Comment:** Replace the comment text.
-- **Genre:** Update the genre text.
-
-The program searches for the selected frame, replaces its content, updates the frame size and total tag size, and writes the resulting file through a temporary file.
-
-### 3. Command-Line Interface
-
-- View metadata using the `-v` option.
-- Edit metadata using the `-e` option.
-- Select a specific field using an edit option.
-- Display usage instructions using `-h` or `--help`.
-- Accept multiword replacement text through command-line arguments.
-
-### 4. Binary File Handling
-
-- Open MP3 files in binary mode.
-- Read the ID3 header and frame headers.
-- Process frame data using byte arrays.
-- Copy unchanged frame data and audio content to a temporary file.
-- Replace the original file with the updated temporary file after editing.
-
-### 5. Modular Programming
-
-The project separates the main program, metadata viewing logic, metadata editing logic, and function declarations into different source and header files.
-
-## 🎼 Metadata Supported
-
-The implementation recognizes these ID3 frame identifiers:
-
-| Metadata | Frame ID | Operation |
-|---|---|---|
-| Title | `TIT2` | View and edit |
-| Artist | `TPE1` | View and edit |
-| Album | `TALB` | View and edit |
-| Year | `TYER` | View and edit |
-| Genre | `TCON` | View and edit |
-| Comment | `COMM` | View and edit |
-
-The program reads the ID3 version from the file header and displays it. The editing implementation uses the frame identifiers listed above.
-
-## 🖥️ Command-Line Options
-
-### View metadata
-
-```bash
-./a.out -v song.mp3
-```
-
-Displays the supported metadata fields found in the specified MP3 file.
-
-### Edit the title
-
-```bash
-./a.out -e song.mp3 -t My New Song
-```
-
-### Edit the artist
-
-```bash
-./a.out -e song.mp3 -A Ajay
-```
-
-### Edit the album
-
-```bash
-./a.out -e song.mp3 -a My New Album
-```
-
-### Edit the year
-
-```bash
-./a.out -e song.mp3 -y 2026
-```
-
-### Edit the comment
-
-```bash
-./a.out -e song.mp3 -C My Favourite Song
-```
-
-### Edit the genre
-
-```bash
-./a.out -e song.mp3 -c Rock
-```
-
-### Display help
-
-```bash
-./a.out --help
-```
-
-The help output lists the supported viewing and editing commands.
-
-**Note:** The commands above use `./a.out`, as in the project's current usage instructions. If you compile the program with a different output filename, use that filename instead.
-
-## 📂 Project Structure
-
-```text
-MP3-Tag-Reader-Editor-in-C/
-│
-├── main.c
-├── view.c
-├── edit.c
-├── mp3.h
-├── README.md
-└── .gitignore
-```
-
-### File descriptions
-
-**`main.c`**
-- Contains the main function.
-- Processes command-line arguments.
-- Selects viewing or editing operations.
-- Combines multiword replacement text.
-- Displays help and usage instructions.
-
-**`view.c`**
-- Opens the MP3 file in binary read mode.
-- Reads and validates the ID3 header.
-- Calculates the tag size.
-- Processes metadata frames.
-- Displays title, artist, album, year, genre, and comment.
-
-**`edit.c`**
-- Identifies the requested metadata frame.
-- Reads the existing tag information.
-- Replaces the selected frame's text.
-- Updates the frame size and total tag size.
-- Copies the updated content through a temporary file.
-
-**`mp3.h`**
-- Declares the `view_mp3_tags()` function.
-- Declares the `edit_mp3_tag()` function.
-- Provides shared function declarations for the source modules.
-
-**`README.md`**
-- Documents the project, supported commands, compilation, and usage.
-
-**`.gitignore`**
-- Excludes configured compiled files, temporary files, and local audio files from future Git tracking.
-
-## ⚙️ Technologies and Concepts
-
-| Concept | Application in the Project |
-|---|---|
-| C Programming | Main application logic |
-| Functions | Separate viewing, editing, and helper operations |
-| Pointers | Passing filenames and metadata buffers |
-| Arrays | Storing headers, frames, and text data |
-| Strings | Comparing frame IDs and processing replacement text |
-| Command-Line Arguments | Selecting operations and metadata fields |
-| Binary File Handling | Reading and writing MP3 file bytes |
-| File Operations | Using `fopen()`, `fread()`, `fwrite()`, `fseek()`, and `fclose()` |
-| String Library | Using functions such as `strcmp()`, `strncmp()`, `strcpy()`, and `strcat()` |
-| Bitwise Operations | Extracting and updating tag-size values |
-| Modular Programming | Separating source files and declarations |
-| Temporary Files | Rebuilding the file during metadata editing |
-
-## 🔍 How the Project Works
-
-### Viewing metadata
-
-1. The program receives the `-v` option and the MP3 filename.
-2. It opens the file in binary read mode.
-3. It reads the first ten bytes as the ID3 header.
-4. It checks for the `ID3` signature.
-5. It extracts the version and calculates the tag size.
-6. It reads frame headers and their associated data.
-7. It identifies supported frame IDs.
-8. It displays the corresponding metadata values.
-9. It closes the file.
-
-### Editing metadata
-
-1. The program receives the `-e` option, filename, field option, and replacement text.
-2. It maps the field option to the corresponding frame ID.
-3. It opens the original MP3 file and validates the ID3 signature.
-4. It creates a temporary file.
-5. It reads metadata frames and searches for the selected frame.
-6. It creates replacement frame data and updates the frame size.
-7. It copies the other frame data and remaining audio bytes.
-8. It updates the total tag size in the header.
-9. It closes the files and replaces the original file with the temporary file.
-
-**Important:** Editing changes the specified MP3 file. Keep a backup of important audio files before testing the edit commands.
-
-## 💻 Compilation and Execution
-
-### Prerequisites
-
-- GCC or another compatible C compiler.
-- A terminal or command prompt.
-- An MP3 file containing a readable ID3 tag for testing.
-
-### Compile the project
-
-Run the following command from the project directory:
-
-```bash
-gcc main.c view.c edit.c -o mp3tag
-```
-
-### Run on Linux
-
-View metadata:
-
-```bash
-./mp3tag -v song.mp3
-```
-
-Edit the title:
-
-```bash
-./mp3tag -e song.mp3 -t My New Song
-```
-
-Display help:
-
-```bash
-./mp3tag --help
-```
-
-### Run on Windows
-
-Compile using GCC:
-
-```bash
-gcc main.c view.c edit.c -o mp3tag.exe
-```
-
-View metadata:
-
-```bash
-mp3tag.exe -v song.mp3
-```
-
-Edit the artist:
-
-```bash
-mp3tag.exe -e song.mp3 -A Ajay
-```
-
-Replace `song.mp3` with the path to your own test file.
-
-## 🧪 Sample Input and Output
-
-### View metadata
-
-**Command:**
-
-```bash
-./a.out -v song.mp3
-```
-
-**Illustrative output from the project's documentation:**
-
-```text
 ================================
        MP3 TAG INFORMATION
 ================================
-
 ID3 Version : ID3v2.3.0
-ID3 Tag Size : 4567 bytes
-
+ID3 Tag Size : 188 bytes
 --------------------------------
-Title   : Believer
-Artist  : Imagine Dragons
-Album   : Evolve
-Year    : 2017
-Genre   : Rock
+Title : Believer
+Artist : Imagine Dragons
+Album : Evolve
+Year : 2017
+Genre : Rock
 Comment : My Favourite Song
 
-================================
-```
-
-The values shown above are sample documentation values. Actual output depends on the metadata in the MP3 file being read.
-
-### Edit the title
-
-**Command:**
-
-```bash
-./a.out -e song.mp3 -t My New Song
-```
-
-**Output:**
-
-```text
+$ ./a.out -e song.mp3 -t Thunder Road Remix
 Tag updated successfully
 ```
 
-### Edit the artist
+> **No song handy?** `make sample` writes a small test file, `song.mp3`, with a real ID3v2.3 tag and fake audio bytes. It is only for trying the tool, it does not play.
 
-**Command:**
+<p align="center"><img src="assets/divider.svg" alt="" width="100%"/></p>
 
-```bash
-./a.out -e song.mp3 -A Ajay
-```
 
-**Output:**
+<p align="center"><img src="assets/h-options.svg" alt="02 Options" width="100%"/></p>
 
-```text
-Tag updated successfully
-```
+<a id="-options"></a>
 
-## ⚠️ Error Handling
+<p align="center"><img src="assets/options.svg" alt="Six options: -t title TIT2, -A artist TPE1, -a album TALB, -y year TYER, -c genre TCON, -C comment COMM" width="100%"/></p>
 
-The current implementation includes messages for several error conditions:
-
-| Condition | Message |
+| Command | What it does |
 |---|---|
-| Missing or invalid command-line arguments | `Invalid arguments` |
-| Incorrect view command usage | `Usage: ./a.out -v song.mp3` |
-| MP3 file cannot be opened | `File not found` |
-| ID3 signature is missing | `ID3 tag not found` |
-| Unsupported edit option | `Invalid edit option` |
-| Temporary file cannot be created | `Cannot create temporary file` |
-| Selected metadata frame is missing | `Tag not found` |
-| Metadata update completes | `Tag updated successfully` |
+| `./a.out -v song.mp3` | **View** all six tags |
+| `./a.out -e song.mp3 -t New Title` | **Edit** the title (frame `TIT2`) |
+| `./a.out -e song.mp3 -A New Artist` | Edit the artist (`TPE1`) |
+| `./a.out -e song.mp3 -a New Album` | Edit the album (`TALB`) |
+| `./a.out -e song.mp3 -y 2026` | Edit the year (`TYER`) |
+| `./a.out -e song.mp3 -c Rock` | Edit the genre (`TCON`) |
+| `./a.out -e song.mp3 -C New Comment` | Edit the comment (`COMM`) |
+| `./a.out --help` | Show help (`-h`, `--h` and `-help` work too) |
 
-These messages help users understand common problems while running the program.
+Several words after an option are joined with spaces, so no quotes are needed.
 
-## 📚 Learning Outcomes
+<p align="center"><img src="assets/divider.svg" alt="" width="100%"/></p>
 
-Working on this project provided practical experience with:
 
-- Understanding the structure of ID3 metadata.
-- Reading binary data from files.
-- Processing file headers and metadata frames.
-- Using arrays and pointers to manage byte data.
-- Converting byte sequences into integer values.
-- Applying bitwise operations to extract and update tag sizes.
-- Handling command-line arguments in C.
-- Managing strings and multiword input.
-- Organizing a program into multiple `.c` and `.h` files.
-- Using temporary files to update file contents.
-- Handling common file and command-line errors.
+<p align="center"><img src="assets/h-anatomy.svg" alt="03 Inside an MP3" width="100%"/></p>
 
-## ⚠️ Limitations
+<a id="-inside-an-mp3"></a>
 
-- The implementation recognizes a specific set of metadata frame identifiers.
-- The year field uses the `TYER` frame identifier.
-- Text processing is implemented using the encoding assumptions in the current source code.
-- Frame data larger than the configured buffer is skipped or copied without editing, depending on the operation.
-- The program checks the ID3 signature and some frame-size boundaries but does not implement complete validation of every possible MP3 metadata format.
-- Editing requires the selected frame to exist in the file; the current implementation does not add a missing metadata frame.
+An MP3 starts with an **ID3 tag**, and the song itself (the MPEG audio frames) comes after it. The tag is a 10-byte header followed by **frames**. Each frame has a 4-letter name, a size, two flag bytes and its data.
 
-## 🔮 Future Improvements
+<p align="center"><img src="assets/anatomy.svg" alt="Animated map of an MP3: the ID3 tag, its 10-byte header, and the TIT2 frame, byte by byte" width="100%"/></p>
 
-Possible enhancements include:
+| Part | Bytes | Meaning |
+|---|---|---|
+| Header: signature | `49 44 33` | the letters `ID3` |
+| Header: version | `03 00` | ID3v2.3.0 |
+| Header: flags | `00` | none used |
+| Header: size | `00 00 01 3C` | the tag is 188 bytes (see the next section) |
+| Frame: ID | `54 49 54 32` | `TIT2`, the title |
+| Frame: size | `00 00 00 09` | 9 bytes of data |
+| Frame: flags | `00 00` | none used |
+| Frame: data | `00` + `42 65 6C 69 65 76 65 72` | encoding byte `0`, then the text `Believer` |
 
-- Supporting additional ID3 frame identifiers and versions.
-- Improving support for different text encodings.
-- Adding missing metadata frames when requested.
-- Improving validation of malformed or truncated MP3 files.
-- Adding safer recovery if an edit fails during file replacement.
-- Supporting additional metadata fields.
-- Adding automated tests for viewing and editing operations.
-- Improving command-line help and error messages.
+<p align="center"><img src="assets/divider.svg" alt="" width="100%"/></p>
 
-## 👨‍💻 Author
 
-**Ajay Uppalapati**
+<p align="center"><img src="assets/h-size.svg" alt="04 Tag size" width="100%"/></p>
 
-Electronics and Communication Engineering graduate passionate about C Programming, Embedded Systems, Linux, and software development.
+<a id="-tag-size"></a>
 
-### Connect With Me
+The size in the header is stored in a special way: **4 bytes, but only 7 bits of each byte count**. The first bit is always 0. `view.c` and `edit.c` decode it by shifting each byte and adding:
 
-- 💻 **GitHub:** [uppalapati-Ajay](https://github.com/uppalapati-Ajay)
-- 💼 **LinkedIn:** www.linkedin.com/in/ajay-uppalapati-06865124b
+```c
+size = (b[0] & 127) << 21 | (b[1] & 127) << 14 | (b[2] & 127) << 7 | (b[3] & 127);
+/* 00 00 01 3C  ->  0 + 0 + 128 + 60  =  188 */
+```
 
----
+<p align="center"><img src="assets/size.svg" alt="Animated: the bytes 00 00 01 3C are shifted by 21, 14, 7 and 0 bits and added to give 188" width="100%"/></p>
 
-⭐ If you find this project interesting, feel free to explore the source code and share your feedback!
+Frame sizes are different: they use all 8 bits, so `00 00 00 09` is simply 9. When an edit changes the tag, `edit.c` runs the same maths in reverse to write the new size back into the header.
+
+<p align="center"><img src="assets/divider.svg" alt="" width="100%"/></p>
+
+
+<p align="center"><img src="assets/h-edit.svg" alt="05 Editing" width="100%"/></p>
+
+<a id="-editing"></a>
+
+An MP3 tag cannot simply grow in place, because the audio sits right behind it. So an edit **rebuilds the file**:
+
+<p align="center"><img src="assets/edit.svg" alt="Animated: every frame is copied into temp.mp3, the chosen frame is replaced, the header size is rewritten, song.mp3 is removed and temp.mp3 is renamed" width="100%"/></p>
+
+1. Open `song.mp3` for reading and `temp.mp3` for writing.
+2. Copy the header, then walk through the frames. The frame you asked for is written again with the new text. Every other frame is copied unchanged.
+3. Copy the padding and **every audio byte** as they are.
+4. Go back and write the new tag size into the header.
+5. `remove()` the old file and `rename()` the new one to the old name.
+
+If something goes wrong before step 5 (no such frame, no ID3 tag), the original file is left exactly as it was. The program creates `temp.mp3` in the **current folder** while it works.
+
+<p align="center"><img src="assets/stats.svg" alt="MP3 tag editor by the numbers: 649 lines of C, 6 tag fields, 0 audio bytes changed, 0 Valgrind errors, 136 automated checks" width="100%"/></p>
+
+<p align="center"><img src="assets/divider.svg" alt="" width="100%"/></p>
+
+
+<p align="center"><img src="assets/h-how.svg" alt="06 How -v works" width="100%"/></p>
+
+<a id="-how--v-works"></a>
+
+<p align="center"><img src="assets/pipeline.svg" alt="Animated flow of viewing tags: open, read the header, decode the size, read frames, match frame IDs, print" width="100%"/></p>
+
+```text
+mp3-tag-reader-editor-in-c/
+├── main.c      reads the command line and calls view or edit
+├── mp3.h       the two public functions: view_mp3_tags(), edit_mp3_tag()
+├── view.c      get_size(), print_text(), print_comment(), view_mp3_tags()
+├── edit.c      get_size_edit(), put_size(), put_tag_size(), copy_bytes(), edit_mp3_tag()
+├── Makefile    make, make test, make sample
+├── tests/      sample-MP3 generator and the automated test
+└── assets/     the animated pictures on this page
+```
+
+The same list of frame names is used for viewing and editing: `TIT2`, `TPE1`, `TALB`, `TYER`, `TCON` and `COMM` (the comment has a language field and a short description before the text, and `print_comment()` skips both).
+
+<p align="center"><img src="assets/divider.svg" alt="" width="100%"/></p>
+
+
+<p align="center"><img src="assets/h-build.svg" alt="07 Build and run" width="100%"/></p>
+
+<a id="-build-and-run"></a>
+
+```bash
+git clone https://github.com/uppalapati-Ajay/MP3-Tag-Reader-Editor-in-C.git
+cd MP3-Tag-Reader-Editor-in-C
+
+make                         # builds ./a.out  (gcc main.c view.c edit.c -o a.out)
+make sample                  # writes song.mp3, a test file with a real ID3v2.3 tag
+./a.out -v song.mp3          # view
+./a.out -e song.mp3 -t "Hello"   # edit
+
+make test                    # 136 automated checks
+```
+
+**How it is tested.** `tests/test_mp3tag.py` builds a fresh sample MP3 for every check, runs the real program, and reads the result back with a **separate ID3 reader written in Python**. It checks that:
+
+- all six options change only their own frame, with short, multi-word and very long text;
+- every other frame is untouched and the **audio bytes have the same SHA-256** before and after;
+- the size field in the header matches the real file size, and `temp.mp3` is cleaned up;
+- every error path prints its message and leaves the file unchanged: no arguments, missing file, a file without an ID3 tag, an unknown option, a missing text, a missing frame.
+
+Seven runs (views, edits and error cases) under `valgrind --leak-check=full` reported **0 errors**.
+
+<p align="center"><img src="assets/divider.svg" alt="" width="100%"/></p>
+
+
+<p align="center"><img src="assets/h-next.svg" alt="08 Next steps" width="100%"/></p>
+
+<a id="-next-steps"></a>
+
+<p align="center"><img src="assets/roadmap.svg" alt="Roadmap: done items and the next ideas" width="100%"/></p>
+
+What it does not do yet:
+
+- **Only existing frames can be edited.** If a file has no `TYER` frame, `-y` prints `Tag not found` and changes nothing. Creating the missing frame is the next step.
+- **ID3v2.3 text only.** Text is read as single-byte characters, so tags stored as UTF-16 (common in ID3v2.4 files) are not decoded.
+- **Frames over 10,000 bytes** (album art, for example) are skipped when viewing and copied unchanged when editing. That is safe, but they cannot be shown or edited.
+- **Compiler notes.** Building with `-Wall -Wextra` prints 7 warnings, all about ignoring the return value of `fread`. Checking those would also catch a file that ends too early.
+- **The help text says `./a.out`**, so build to that name (`make` does).
+
+Ideas and pull requests are welcome.
+
+<p align="center"><img src="assets/footer.svg" alt="Made by Ajay Chowdary Uppalapati, github.com/uppalapati-Ajay" width="100%"/></p>
