@@ -8,6 +8,7 @@
 ![format](https://img.shields.io/badge/tags-ID3v2.3-b36bff?style=for-the-badge)
 ![tests](https://img.shields.io/badge/automated%20checks-136%20passed-3dffb5?style=for-the-badge)
 ![audio](https://img.shields.io/badge/audio%20bytes%20changed-0-ffb21f?style=for-the-badge)
+![license](https://img.shields.io/badge/license-MIT-97ca00?style=for-the-badge)
 ![interface](https://img.shields.io/badge/interface-command%20line-ff2fa8?style=for-the-badge)
 
 [**Live demo**](#-live-demo) · [**Options**](#-options) · [**Inside an MP3**](#-inside-an-mp3) · [**Tag size**](#-tag-size) · [**Editing**](#-editing) · [**How -v works**](#-how--v-works) · [**Build and run**](#-build-and-run) · [**Next steps**](#-next-steps)
@@ -202,5 +203,9 @@ What it does not do yet:
 - **The help text says `./a.out`**, so build to that name (`make` does).
 
 Ideas and pull requests are welcome.
+
+## License
+
+MIT, see [LICENSE](LICENSE).
 
 <p align="center"><img src="assets/footer.svg" alt="Made by Ajay Chowdary Uppalapati, github.com/uppalapati-Ajay" width="100%"/></p>
